@@ -29,7 +29,7 @@ orientation = portrait
 android.permissions = INTERNET, RECORD_AUDIO, WRITE_EXTERNAL_STORAGE, READ_EXTERNAL_STORAGE, CAMERA, CALL_PHONE, BLUETOOTH, ACCESS_WIFI_STATE, CHANGE_WIFI_STATE
 
 # (int) Target Android API
-android.api = 33
+android.api = 31
 
 # (int) Minimum API your APK will support.
 android.minapi = 21
