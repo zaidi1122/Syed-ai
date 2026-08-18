@@ -1,54 +1,45 @@
-name: Build Android APK
+[app]
+# (str) Title of your application
+title = My AI Assistant
 
-on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
+# (str) Package name
+package.name = myaiagent
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    
-    steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
-      
-    - name: Set up Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.10'
-        
-    - name: Cache Buildozer global directory
-      uses: actions/cache@v4
-      with:
-        path: ~/.buildozer
-        key: ubuntu-buildozer-${{ hashFiles('buildozer.spec') }}
-        restore-keys: |
-          ubuntu-buildozer-
-          
-    - name: Cache Buildozer local directory
-      uses: actions/cache@v4
-      with:
-        path: .buildozer
-        key: ${{ runner.os }}-buildozer-local-${{ hashFiles('buildozer.spec') }}
-        restore-keys: |
-          ${{ runner.os }}-buildozer-local-
-          
-    - name: Install system dependencies
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev zip unzip git
-        
-    - name: Install python dependencies (Buildozer)
-      run: |
-        pip install buildozer cython virtualenv
-        
-    - name: Build APK with Buildozer
-      run: |
-        yes | buildozer android debug
-        
-    - name: Upload APK
-      uses: actions/upload-artifact@v4
-      with:
-        name: my-ai-agent-apk
-        path: bin/*.apk
+# (str) Package domain (needed for android/ios packaging)
+package.domain = org.syedmunazam
+
+# (str) Source code where the main.py lives
+source.dir = .
+
+# (list) Source files to include (let empty to include all the files)
+source.include_exts = py,png,jpg,kv,atlas,json
+
+# (str) Application versioning
+version = 1.0
+
+# (list) Application requirements
+# Yahan humne AI aur phone control ki saari libraries daal di hain
+requirements = python3, kivy, huggingface_hub, vosk, sounddevice, piper-tts, android, pyjnius
+
+# (list) Supported orientations
+orientation = portrait
+
+# (list) Permissions
+# Yeh permissions aapki app ko phone ke features use karne dengi
+android.permissions = INTERNET, RECORD_AUDIO, WRITE_EXTERNAL_STORAGE, READ_EXTERNAL_STORAGE, CAMERA, CALL_PHONE, BLUETOOTH, ACCESS_WIFI_STATE, CHANGE_WIFI_STATE
+
+# (int) Target Android API
+android.api = 33
+
+# (int) Minimum API your APK will support.
+android.minapi = 21
+
+# (list) The Android archs to build for
+android.archs = arm64-v8a, armeabi-v7a
+
+# (bool) enables Android auto backup feature
+android.allow_backup = True
+
+[buildozer]
+# (int) Log level (0 = error only, 1 = info, 2 = debug (with command output))
+log_level = 2
