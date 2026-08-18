@@ -19,7 +19,7 @@ version = 1.0
 
 # (list) Application requirements
 # Yahan humne AI aur phone control ki saari libraries daal di hain
-requirements = python3, kivy, huggingface_hub, vosk, sounddevice, piper-tts, android, pyjnius
+requirements = python3, kivy, android, pyjnius
 
 # (list) Supported orientations
 orientation = portrait
