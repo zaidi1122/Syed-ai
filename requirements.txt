@@ -1,0 +1,15 @@
+1. en_US-lessac-medium.onnx (Piper TTS)
+2. vosk-model-small-en-us-0.15 (Vosk)
+## Controls
+- "Hey" - Greeting
+- "Jokes sunao" - Tell jokes
+- "Open WhatsApp" - Open apps
+- "WiFi on karo" - Control WiFi
+- "Code likho" - Write code
+- "File banao" - Create files
+- "Rock paper scissors" - Play game
+## Mixed Urdu-English
+- "Kya haal hai?" - How are you?
+- "Mujhe jokes sunao" - Tell me jokes
+- "Folder banao" - Create folder
+- "I love you" - Express love
